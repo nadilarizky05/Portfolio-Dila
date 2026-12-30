@@ -5,7 +5,7 @@ UPDATE projects SET slug = 'dropto' WHERE title = 'dropTo';
 UPDATE projects SET slug = 'homey' WHERE title = 'Homey';
 UPDATE projects SET slug = 'codelonized' WHERE title = 'CODELONIZED';
 UPDATE projects SET slug = 'nookio' WHERE title = 'Nookio';
-UPDATE projects SET slug = 'handson' WHERE title = 'HandsOn';
+UPDATE projects SET slug = 'digitale' WHERE title = 'Digitale';
 UPDATE projects SET slug = 'childsafety' WHERE title = 'ChildSafety';
 UPDATE projects SET slug = 'education-festival-website' WHERE title = 'Education Festival Website';
 UPDATE projects SET slug = 'niec-psychotest' WHERE title = 'NIEC Psychotest';

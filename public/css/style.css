@@ -860,31 +860,32 @@ a {
 }
 
 /* ===== PROJECT DETAIL PAGE ===== */
+/* Satu baris: panah, logo, judul */
 .detail-header {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 1rem;
-    flex-wrap: wrap;
     margin-bottom: 2rem;
 }
 
 .back-link {
     display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.6rem 1.2rem;
-    border: 1px solid var(--accent);
-    border-radius: 30px;
-    color: var(--accent);
-    font-size: 0.9rem;
-    font-weight: 400;
     flex-shrink: 0;
+    color: var(--text-light);
+    font-size: 2.2rem;
+    line-height: 1;
+    transition: transform 0.2s;
 }
 
 .back-link:hover {
-    background: var(--accent);
-    color: var(--dark-bg);
+    transform: translateX(-4px);
+}
+
+.detail-logo {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
 }
 
 .detail-title {
@@ -958,15 +959,54 @@ a {
     min-width: 0;
 }
 
-/* Elemen pertama di kolom info gak usah dikasih margin-top, biar "Background" (atau
-   "Submitted to" kalau ada) naik sejajar sama bagian atas foto, gak ada jarak nganggur. */
-.project-detail-info > *:first-child {
-    margin-top: 0;
+.submitted-to:first-child {
+    margin: 0 0 1rem;
+}
+
+/* 6 poin detail dalam kotak: 2 kolom, otomatis jadi 1 kolom kalau layarnya sempit */
+.detail-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(280px, calc(50% - 0.5rem))), 1fr));
+    gap: 1rem;
+}
+
+.detail-card {
+    padding: 1.2rem 1.3rem;
+    background: var(--dark-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
 }
 
 .detail-subheading {
     font-size: 1.1rem;
-    margin: 1.5rem 0 0.6rem;
+    margin: 0 0 0.6rem;
+    color: var(--accent);
+}
+
+.detail-card .section-desc,
+.detail-card .tag-list {
+    margin-bottom: 0;
+    font-size: 0.9rem;
+}
+
+.detail-card .tag-list {
+    gap: 0.7rem;
+}
+
+.detail-card .tag-list span {
+    padding: 0.45rem 0.9rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+.feature-list li.is-me {
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+.detail-minor {
+    margin: 1rem 0 0.5rem;
+    font-size: 0.95rem;
 }
 
 .feature-list {
@@ -978,6 +1018,96 @@ a {
     color: var(--text-muted);
     font-size: 0.9rem;
     line-height: 1.5;
+}
+
+/* Screenshot iPad: foto lebar di atas, kartu di bawah */
+.project-detail.is-phone.is-landscape {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.project-detail.is-phone.is-landscape .project-detail-media {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.project-detail.is-landscape .project-media {
+    max-width: 640px;
+    margin-top: 0;
+}
+
+.project-detail.is-landscape .project-slides,
+.project-detail.is-landscape .project-slide {
+    border-radius: 16px;
+}
+
+/* Klik foto buat lihat versi besarnya */
+.slide-zoom {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: zoom-in;
+}
+
+.lightbox {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    padding: 3.5rem 4rem;
+    border: none;
+    background: rgba(0, 0, 0, 0.92);
+}
+
+.lightbox[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 16px;
+}
+
+.lightbox button {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    font-size: 1.6rem;
+    cursor: pointer;
+}
+
+.lightbox-close {
+    top: 1rem;
+    right: 1rem;
+}
+
+.lightbox-nav {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.lightbox-nav.is-prev {
+    left: 0.75rem;
+}
+
+.lightbox-nav.is-next {
+    right: 0.75rem;
 }
 
 /* ===== BOOK CREATOR (empty state) ===== */
@@ -1380,6 +1510,24 @@ a {
         flex-direction: column;
     }
 
+    .project-detail.is-landscape .project-media .scroll-btn.inset.dir-left {
+        left: -12px;
+    }
+
+    .project-detail.is-landscape .project-media .scroll-btn.inset.dir-right {
+        right: -12px;
+    }
+
+    .lightbox {
+        padding: 4rem 0.5rem;
+    }
+
+    .lightbox-nav {
+        top: auto;
+        bottom: 0.75rem;
+        transform: none;
+    }
+
     .why-teacher-photo {
         flex: 0 0 auto;
         max-width: 280px;
@@ -1408,4 +1556,69 @@ a {
 
 body.is-loading {
     cursor: progress;
+}
+
+/* Sampai 3 tombol (Website, App Store, TestFlight) tetap satu baris per tombol */
+.project-detail-media .link-buttons {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.project-detail-media .link-buttons a {
+    padding: 0.45rem 0.85rem;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+/* ===== TOMBOL BAHASA EN | ID ===== */
+.sidebar-header {
+    flex-wrap: wrap;
+}
+
+.lang-switch {
+    display: inline-flex;
+    padding: 3px;
+    border: 1px solid var(--border-color);
+    border-radius: 30px;
+    flex-shrink: 0;
+}
+
+.lang-switch a {
+    padding: 0.25rem 0.8rem;
+    border-radius: 30px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.lang-switch a.active {
+    background: var(--accent);
+    color: var(--dark-bg);
+}
+
+@media (max-width: 900px) {
+    /* Di HP: sebaris dengan foto dan ikon menu, tanpa bendera biar muat */
+    .sidebar-header {
+        flex-wrap: nowrap;
+        gap: 0.6rem;
+    }
+
+    .profile {
+        flex: 1;
+        gap: 0.7rem;
+    }
+
+    .profile img {
+        width: 48px;
+        height: 48px;
+    }
+
+    .lang-switch .flag {
+        display: none;
+    }
+
+    .lang-switch a {
+        padding: 0.25rem 0.55rem;
+    }
 }

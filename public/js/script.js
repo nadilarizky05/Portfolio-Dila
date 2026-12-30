@@ -35,6 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     initTypewriter();
     initScrollButtons();
+    initLightbox();
 });
 
 function initScrollButtons() {
@@ -63,6 +64,42 @@ function initScrollButtons() {
         track.addEventListener('scroll', updateButtons);
         window.addEventListener('resize', updateButtons);
         updateButtons();
+    });
+}
+
+function initLightbox() {
+    const dialog = document.querySelector('.lightbox');
+    const buttons = [...document.querySelectorAll('.slide-zoom')];
+    if (!dialog || !buttons.length) return;
+
+    const image = dialog.querySelector('img');
+    let current = 0;
+
+    const show = (index) => {
+        current = (index + buttons.length) % buttons.length;
+        const source = buttons[current].querySelector('img');
+        image.src = source.src;
+        image.alt = source.alt;
+    };
+
+    buttons.forEach((button, index) => {
+        button.addEventListener('click', () => {
+            show(index);
+            dialog.showModal();
+        });
+    });
+
+    dialog.querySelector('.is-prev')?.addEventListener('click', () => show(current - 1));
+    dialog.querySelector('.is-next')?.addEventListener('click', () => show(current + 1));
+    dialog.querySelector('.lightbox-close').addEventListener('click', () => dialog.close());
+
+    // Klik area gelap di luar foto juga menutup. Esc sudah otomatis dari <dialog>.
+    dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') show(current - 1);
+        if (event.key === 'ArrowRight') show(current + 1);
     });
 }
 

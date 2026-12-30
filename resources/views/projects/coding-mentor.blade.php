@@ -11,9 +11,9 @@
     };
 @endphp
 
-<h1 class="mentor-title">PROGRAMMING TEACHER</h1>
+<h1 class="mentor-title">{{ __('PROGRAMMING TEACHER') }}</h1>
 
-<h2 class="heading">Why Teacher?</h2>
+<h2 class="heading">{{ __('Why Teacher?') }}</h2>
 
 <div class="why-teacher">
     <div class="why-teacher-photo">
@@ -21,7 +21,7 @@
     </div>
     <div class="why-teacher-text">
         @foreach ($whyTeacherParagraphs as $paragraph)
-            <p>{!! $paragraph !!}</p>
+            <p>{!! __($paragraph) !!}</p>
         @endforeach
     </div>
 </div>
@@ -64,8 +64,8 @@
     </div>
 @endif -->
 
-<h2 class="heading">PTM Documentations</h2>
-<p class="section-desc">{{ $ptmIntro }}</p>
+<h2 class="heading">{{ __('PTM Documentations') }}</h2>
+<p class="section-desc">{{ __($ptmIntro) }}</p>
 
 @if ($ptmDocumentations->isNotEmpty())
     <div class="scroll-row ptm-scroll-row">
@@ -83,8 +83,8 @@
                         <div class="img-placeholder" style="height: 160px;"></div>
                     @endif
                     <div class="body">
-                        <h4>{{ $doc->title }}</h4>
-                        <p>{{ $doc->description }}</p>
+                        <h4>{{ __($doc->title) }}</h4>
+                        <p>{{ __($doc->description) }}</p>
                     </div>
                 </div>
             @endforeach
@@ -97,11 +97,11 @@
     </div>
 @endif
 
-<h2 class="heading">Documentation Classes</h2>
-<p class="section-desc">{{ $documentationIntro }}</p>
+<h2 class="heading">{{ __('Documentation Classes') }}</h2>
+<p class="section-desc">{{ __($documentationIntro) }}</p>
 
 @if ($documentationPhotos->isEmpty())
-    <p class="section-desc">No documentation photos yet.</p>
+    <p class="section-desc">{{ __('No documentation photos yet.') }}</p>
 @else
     <div class="scroll-row photo-scroll-row" data-scroll-amount="1">
         @if ($documentationPhotos->count() > 8)
@@ -126,11 +126,11 @@
     </div>
 @endif
 
-<h2 class="heading">Student Presentations</h2>
-<p class="section-desc">{{ $presentationIntro }}</p>
+<h2 class="heading">{{ __('Student Presentations') }}</h2>
+<p class="section-desc">{{ __($presentationIntro) }}</p>
 
 @if ($presentationVideos->isEmpty())
-    <p class="section-desc">No student presentations yet.</p>
+    <p class="section-desc">{{ __('No student presentations yet.') }}</p>
 @else
     <div class="scroll-row photo-scroll-row" data-scroll-amount="1">
         @if ($presentationVideos->count() > 8)
@@ -163,8 +163,8 @@
     </div>
 @endif
 
-<h2 class="heading">Timedoor Academy Team (Branch Bali)</h2>
-<p class="section-desc">{{ $teamIntro }}</p>
+<h2 class="heading">{{ __('Timedoor Academy Team (Branch Bali)') }}</h2>
+<p class="section-desc">{{ __($teamIntro) }}</p>
 
 @if ($teamMembers->isNotEmpty())
     <div class="scroll-row ptm-scroll-row">
@@ -182,8 +182,8 @@
                         <div class="img-placeholder" style="height: 160px;"></div>
                     @endif
                     <div class="body">
-                        <h4>{{ $member->title }}</h4>
-                        <p>{{ $member->description }}</p>
+                        <h4>{{ __($member->title) }}</h4>
+                        <p>{{ __($member->description) }}</p>
                     </div>
                 </div>
             @endforeach
@@ -196,13 +196,13 @@
     </div>
 @endif
 
-<h2 class="heading">What I Teach</h2>
-<p class="section-desc">{{ $teachIntro }}</p>
+<h2 class="heading">{{ __('What I Teach') }}</h2>
+<p class="section-desc">{{ __($teachIntro) }}</p>
 
 @foreach ($pathways as $pathway)
     <details class="accordion-group">
         <summary>
-            {{ $pathway->name }} ({{ $pathway->age_range }})
+            {{ __($pathway->name) }} ({{ __($pathway->age_range) }})
             <i class='bx bx-chevron-down chevron'></i>
         </summary>
 
@@ -210,7 +210,7 @@
             @if ($category->courses->isNotEmpty())
                 <details class="pathway-category">
                     <summary>
-                        {{ $category->name }}
+                        {{ __($category->name) }}
                         <i class='bx bx-chevron-down chevron'></i>
                     </summary>
                     <div class="scroll-row">
@@ -228,8 +228,8 @@
                                         <div class="img-placeholder" style="height: 120px;"></div>
                                     @endif
                                     <div class="body">
-                                        <h5>{{ $course->title }}</h5>
-                                        <p>{{ $course->description }}</p>
+                                        <h5>{{ __($course->title) }}</h5>
+                                        <p>{{ __($course->description) }}</p>
                                         @if ($course->platform_name)
                                             <span class="platform-tag">{{ $course->platform_name }} <i class='bx bx-link-external'></i></span>
                                         @endif
@@ -246,7 +246,7 @@
                 </details>
             @else
                 <div class="pathway-collapsed">
-                    {{ $category->name }}
+                    {{ __($category->name) }}
                     <i class='bx bx-chevron-down'></i>
                 </div>
             @endif

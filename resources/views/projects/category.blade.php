@@ -13,7 +13,7 @@
     };
 @endphp
 
-<h1 class="mentor-title">{{ strtoupper($category->name) }}</h1>
+<h1 class="mentor-title">{{ strtoupper(__($category->name)) }}</h1>
 
 @if ($projects->isEmpty())
     <div class="empty-grid">
@@ -48,10 +48,10 @@
                 </div>
                 <div class="body">
                     <h3>{{ $project->title }}</h3>
-                    <p>{{ $project->description }}</p>
+                    <p>{{ __($project->description) }}</p>
 
                     <a href="/projects/{{ $category->slug }}/{{ $project->slug }}" class="see-more">
-                        See More <i class='bx bx-right-arrow-alt'></i>
+                        {{ __('See More') }} <i class='bx bx-right-arrow-alt'></i>
                     </a>
                 </div>
             </div>

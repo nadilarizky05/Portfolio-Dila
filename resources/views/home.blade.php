@@ -12,12 +12,12 @@
         <div class="home-hero-text">
             <h1>{{ $name }}</h1>
             <h2 class="role">
-                I'm a <span class="typewriter" id="typewriter" data-roles="{{ implode('|', $roles) }}"></span>
+                {{ __("I'm a") }} <span class="typewriter" id="typewriter" data-roles="{{ implode('|', array_map('__', $roles)) }}"></span>
             </h2>
-            <p>{{ $intro }}</p>
+            <p>{{ __($intro) }}</p>
 
             <div class="hero-actions">
-                <a href="{{ $cvUrl }}" target="_blank" class="btn">Download CV</a>
+                <a href="{{ $cvUrl }}" target="_blank" class="btn">{{ __('Download CV') }}</a>
                 <div class="social-icons">
                     <a href="https://www.linkedin.com/in/nadila-rizky/" target="_blank"><i class='bx bxl-linkedin'></i></a>
                     <a href="https://instagram.com/nadilaarizky_" target="_blank"><i class='bx bxl-instagram'></i></a>
@@ -30,7 +30,7 @@
                 @foreach ($stats as $stat)
                     <div class="stat-item">
                         <h3>{{ $stat['value'] }}</h3>
-                        <p>{{ $stat['label'] }}</p>
+                        <p>{{ __($stat['label']) }}</p>
                     </div>
                 @endforeach
             </div>

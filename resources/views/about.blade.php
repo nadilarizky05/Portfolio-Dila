@@ -10,12 +10,12 @@
     $assetV = fn ($relativePath) => asset($relativePath).'?v='.filemtime(public_path($relativePath));
 @endphp
 
-<h2 class="heading">ABOUT <span>ME</span></h2>
+<h2 class="heading">{!! __('ABOUT <span>ME</span>') !!}</h2>
 @foreach ($aboutText as $paragraph)
-    <p class="about-desc">{{ $paragraph }}</p>
+    <p class="about-desc">{{ __($paragraph) }}</p>
 @endforeach
 
-<h2 class="heading">PROFESSIONAL <span>EXPERIENCE</span></h2>
+<h2 class="heading">{!! __('PROFESSIONAL <span>EXPERIENCE</span>') !!}</h2>
 
 <div class="resume-list">
     @foreach ($experiences as $experience)
@@ -27,14 +27,14 @@
                     <div class="company-logo img-placeholder"></div>
                 @endif
                 <div>
-                    <h3>{{ $experience->title }}</h3>
+                    <h3>{{ __($experience->title) }}</h3>
                     <p class="company">{{ $experience->company }}</p>
                 </div>
             </div>
             <p class="year">
-                {{ \Carbon\Carbon::parse($experience->start_date)->format('M Y') }}
+                {{ \Carbon\Carbon::parse($experience->start_date)->translatedFormat('M Y') }}
                 -
-                {{ $experience->end_date ? \Carbon\Carbon::parse($experience->end_date)->format('M Y') : 'Present' }}
+                {{ $experience->end_date ? \Carbon\Carbon::parse($experience->end_date)->translatedFormat('M Y') : __('Present') }}
             </p>
         </div>
 
@@ -42,21 +42,21 @@
             <div class="resume-item child">
                 <div class="resume-item-left">
                     <div>
-                        <h3>{{ $child->title }}</h3>
+                        <h3>{{ __($child->title) }}</h3>
                         <p class="company">{{ $child->company }}</p>
                     </div>
                 </div>
                 <p class="year">
-                    {{ \Carbon\Carbon::parse($child->start_date)->format('M Y') }}
+                    {{ \Carbon\Carbon::parse($child->start_date)->translatedFormat('M Y') }}
                     -
-                    {{ $child->end_date ? \Carbon\Carbon::parse($child->end_date)->format('M Y') : 'Present' }}
+                    {{ $child->end_date ? \Carbon\Carbon::parse($child->end_date)->translatedFormat('M Y') : __('Present') }}
                 </p>
             </div>
         @endforeach
     @endforeach
 </div>
 
-<h2 class="heading">EDUCATION</h2>
+<h2 class="heading">{{ __('EDUCATION') }}</h2>
 
 <div class="resume-list">
     @foreach ($educations as $education)
@@ -68,20 +68,20 @@
                     <div class="company-logo img-placeholder"></div>
                 @endif
                 <div>
-                    <h3>{{ $education->degree }}</h3>
+                    <h3>{{ __($education->degree) }}</h3>
                     <p class="company">{{ $education->institution }}</p>
                 </div>
             </div>
             <p class="year">
-                {{ \Carbon\Carbon::parse($education->start_date)->format('M Y') }}
+                {{ \Carbon\Carbon::parse($education->start_date)->translatedFormat('M Y') }}
                 -
-                {{ $education->end_date ? \Carbon\Carbon::parse($education->end_date)->format('M Y') : 'Present' }}
+                {{ $education->end_date ? \Carbon\Carbon::parse($education->end_date)->translatedFormat('M Y') : __('Present') }}
             </p>
         </div>
     @endforeach
 </div>
 
-<h2 class="heading">ACHIEVEMENTS</h2>
+<h2 class="heading">{{ __('ACHIEVEMENTS') }}</h2>
 
 <div class="scroll-row ptm-scroll-row">
         @if ($achievements->count() > 3)
@@ -93,15 +93,15 @@
             @foreach ($achievements as $achievement)
                 <div class="ptm-item">
                     @if ($hasPhoto($achievement->image))
-                        <img src="{{ $assetV('images/'.$achievement->image) }}" alt="{{ $achievement->title }}" loading="lazy" decoding="async">
+                        <img src="{{ $assetV('images/'.$achievement->image) }}" alt="{{ __($achievement->title) }}" loading="lazy" decoding="async">
                     @else
                         <div class="img-placeholder" style="height: 160px;"></div>
                     @endif
                     <div class="body">
-                        <h4>{{ $achievement->title }}</h4>
-                        <p>{{ $achievement->description }}</p>
+                        <h4>{{ __($achievement->title) }}</h4>
+                        <p>{{ __($achievement->description) }}</p>
                         @if ($achievement->link_url && $achievement->link_url !== '#')
-                            <a href="{{ $achievement->link_url }}" target="_blank" rel="noopener" class="card-link">{{ $achievement->link_text ?: 'More >>' }}</a>
+                            <a href="{{ $achievement->link_url }}" target="_blank" rel="noopener" class="card-link">{{ __($achievement->link_text ?: 'More >>') }}</a>
                         @endif
                     </div>
                 </div>
@@ -116,29 +116,29 @@
 <!-- <ul class="simple-list">
     @foreach ($achievements as $achievement)
         <li>
-            {{ $achievement->title }}
+            {{ __($achievement->title) }}
             @if ($achievement->description)
-                &mdash; {{ $achievement->description }}
+                &mdash; {{ __($achievement->description) }}
             @endif
-            <span class="meta">({{ \Carbon\Carbon::parse($achievement->date)->format('F Y') }})</span>
+            <span class="meta">({{ \Carbon\Carbon::parse($achievement->date)->translatedFormat('F Y') }})</span>
         </li>
     @endforeach
 </ul> -->
 
-<h2 class="heading">PUBLICATIONS</h2>
+<h2 class="heading">{{ __('PUBLICATIONS') }}</h2>
 
 <ul class="simple-list">
     @foreach ($publications as $publication)
         <li>
-            {{ $publication->title }}
+            {{ __($publication->title) }}
             <span class="meta">
-                ({{ $publication->publisher }} &middot; {{ \Carbon\Carbon::parse($publication->published_at)->format('M j, Y') }})
+                ({{ $publication->publisher }} &middot; {{ \Carbon\Carbon::parse($publication->published_at)->translatedFormat('M j, Y') }})
             </span>
         </li>
     @endforeach
 </ul>
 
-<h2 class="heading">VOLUNTEERING</h2>
+<h2 class="heading">{{ __('VOLUNTEERING') }}</h2>
 
 <div class="resume-list">
     @foreach ($volunteerings as $volunteering)
@@ -150,14 +150,14 @@
                     <div class="company-logo img-placeholder"></div>
                 @endif
                 <div>
-                    <h3>{{ $volunteering->role }}</h3>
+                    <h3>{{ __($volunteering->role) }}</h3>
                     <p class="company">{{ $volunteering->organization }}</p>
                 </div>
             </div>
             <p class="year">
-                {{ \Carbon\Carbon::parse($volunteering->start_date)->format('M Y') }}
+                {{ \Carbon\Carbon::parse($volunteering->start_date)->translatedFormat('M Y') }}
                 -
-                {{ $volunteering->end_date ? \Carbon\Carbon::parse($volunteering->end_date)->format('M Y') : 'Present' }}
+                {{ $volunteering->end_date ? \Carbon\Carbon::parse($volunteering->end_date)->translatedFormat('M Y') : __('Present') }}
             </p>
         </div>
     @endforeach

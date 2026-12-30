@@ -17,6 +17,10 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->trustProxies(at: '*');
 
         // Paling luar, supaya Cache-Control & penghapusan cookie berlaku di response final.
+        $middleware->web(append: [
+            \App\Http\Middleware\SetLocale::class,
+        ]);
+
         $middleware->web(prepend: [
             \App\Http\Middleware\CachePublicPages::class,
         ]);
