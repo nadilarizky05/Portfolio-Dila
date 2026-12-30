@@ -4,7 +4,7 @@
 
 @php
     $hasImage = fn ($path) => $path && file_exists(public_path('images/'.$path));
-    $assetV = fn ($relativePath) => asset($relativePath).'?v='.filemtime(public_path($relativePath));
+    $assetV = fn ($relativePath) => asset($relativePath).'?v='.hash_file('xxh64', public_path($relativePath));
     // Sentence case buat label "Back to ..." (cuma huruf depan yang kapital), tapi tetep
     // jaga "iOS" ke-stylized dengan benar, gak ikut kelindes jadi "Ios".
     $sentenceCase = fn (string $name) => str_ireplace(

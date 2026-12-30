@@ -4,7 +4,7 @@
 
 @php
     $hasImage = fn ($path) => $path && file_exists(public_path('images/'.$path));
-    $assetV = fn ($relativePath) => asset($relativePath).'?v='.filemtime(public_path($relativePath));
+    $assetV = fn ($relativePath) => asset($relativePath).'?v='.hash_file('xxh64', public_path($relativePath));
     $youtubeId = function (string $url) {
         preg_match('/(?:youtu\.be\/|v=)([A-Za-z0-9_-]{6,})/', $url, $matches);
         return $matches[1] ?? null;

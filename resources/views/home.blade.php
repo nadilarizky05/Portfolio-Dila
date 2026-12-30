@@ -4,7 +4,7 @@
 
 @php
     $hasImage = fn ($path) => $path && file_exists(public_path('images/'.$path));
-    $assetV = fn ($relativePath) => asset($relativePath).'?v='.filemtime(public_path($relativePath));
+    $assetV = fn ($relativePath) => asset($relativePath).'?v='.hash_file('xxh64', public_path($relativePath));
 @endphp
 
 <section class="home-hero">

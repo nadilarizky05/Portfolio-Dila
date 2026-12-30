@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio Nadila Amelia</title>
-    <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}?v={{ filemtime(public_path('images/favicon.png')) }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}?v={{ hash_file('xxh64', public_path('images/favicon.png')) }}">
     <link rel="apple-touch-icon" href="{{ asset('images/favicon.png') }}">
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}?v={{ filemtime(public_path('css/style.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}?v={{ hash_file('xxh64', public_path('css/style.css')) }}">
 </head>
 <body>
     <div id="page-loader" aria-hidden="true"></div>
@@ -15,7 +15,7 @@
         <aside class="sidebar">
             <div class="sidebar-header">
                 <div class="profile">
-                    <img src="{{ asset('images/profile.jpeg') }}?v={{ filemtime(public_path('images/profile.jpeg')) }}" alt="Nadila Amelia">
+                    <img src="{{ asset('images/profile.jpeg') }}?v={{ hash_file('xxh64', public_path('images/profile.jpeg')) }}" alt="Nadila Amelia">
                     <div>
                         <h2>Nadila Amelia</h2>
                         <p>{{ __('Junior iOS Developer') }}</p>
@@ -79,6 +79,6 @@
         </main>
     </div>
 
-    <script src="{{ asset('js/script.js') }}?v={{ filemtime(public_path('js/script.js')) }}"></script>
+    <script src="{{ asset('js/script.js') }}?v={{ hash_file('xxh64', public_path('js/script.js')) }}"></script>
 </body>
 </html>

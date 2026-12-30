@@ -7,7 +7,7 @@
     $hasPhoto = fn ($path) => $path && file_exists(public_path('images/'.$path));
     // Bubuhi ?v=<mtime file> biar browser langsung ambil versi terbaru begitu fotonya diganti,
     // bukan menyajikan versi lama dari cache walau nama filenya sama persis.
-    $assetV = fn ($relativePath) => asset($relativePath).'?v='.filemtime(public_path($relativePath));
+    $assetV = fn ($relativePath) => asset($relativePath).'?v='.hash_file('xxh64', public_path($relativePath));
 @endphp
 
 <h2 class="heading">{!! __('ABOUT <span>ME</span>') !!}</h2>

@@ -4,7 +4,7 @@
 
 @php
     $hasImage = fn ($path) => $path && file_exists(public_path('images/'.$path));
-    $assetV = fn ($relativePath) => asset($relativePath).'?v='.filemtime(public_path($relativePath));
+    $assetV = fn ($relativePath) => asset($relativePath).'?v='.hash_file('xxh64', public_path($relativePath));
     // Cover di list ikutin rasio asli fotonya sendiri (misal dropTo emang sengaja dibuat 1:1),
     // bukan dipaksa ke bentuk frame HP. Bentuk HP/bezel cuma dipakai di halaman detail (See More).
     $imageRatio = function ($path) {
